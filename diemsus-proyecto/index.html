@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiemSUS — Cosméticos e indumentaria para tu crewmate</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- ============ SVG DEFS (gradientes reutilizables) ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="visorGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#eafcff"/>
+      <stop offset="45%" stop-color="#bfe9ff"/>
+      <stop offset="100%" stop-color="#6fa8c9"/>
+    </radialGradient>
+    <filter id="crewShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="logo"><img class="logo-img" src="assets/logo.png" alt="Logo DiemSUS">Diem<b>SUS</b></div>
+
+  <nav class="catalogs" id="catNav">
+    <div class="nav-pill" id="navPill"></div>
+    <button data-cat="todos" class="active">Todos</button>
+    <button data-cat="camisas">Camisas</button>
+    <button data-cat="pantalones">Pantalones</button>
+    <button data-cat="uniformes">Uniformes</button>
+    <button data-cat="gorros">Gorros</button>
+    <button data-cat="cosmeticos">Cosméticos</button>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Abrir menú de catálogos">☰</button>
+    <button class="icon-btn" id="wishlistBtn" aria-label="Lista de deseados">♡<span class="badge" id="wishBadge" style="display:none">0</span></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Carrito">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
+    <button class="btn-primary" id="loginBtn">Ingresar</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button data-cat="todos" class="active">Todos</button>
+  <button data-cat="camisas">Camisas</button>
+  <button data-cat="pantalones">Pantalones</button>
+  <button data-cat="uniformes">Uniformes</button>
+  <button data-cat="gorros">Gorros</button>
+  <button data-cat="cosmeticos">Cosméticos</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">● 12 TRIPULANTES ONLINE</span>
+    <h1>Vestí a tu crewmate.<br>Sobreviví con <span>estilo</span>.</h1>
+    <p>La única tienda donde nadie te va a preguntar si "hiciste tareas" antes de dejarte comprar. Remeras, uniformes, gorros y cosméticos para verte impecable, aunque tus intenciones no lo sean tanto.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('catalogo').scrollIntoView()">Ver catálogo</button>
+      <button class="btn-ghost" onclick="document.getElementById('ofertas').scrollIntoView()">Ofertas del día</button>
+    </div>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div class="platform"></div>
+  </div>
+</section>
+
+<!-- ============ OFERTAS ============ -->
+<div id="ofertas"></div>
+<div class="section-title">
+  <h2>🔥 Ofertas del día</h2>
+  <span class="tag">se renuevan cada reunión de emergencia</span>
+</div>
+<div class="offers" id="offersRow"></div>
+
+<!-- ============ CATALOGO ============ -->
+<div id="catalogo"></div>
+<div class="catalog">
+  <div class="section-title" style="padding:0 0 0;">
+    <h2 id="catalogTitle">Todos los productos</h2>
+    <span class="tag mono" id="catalogCount"></span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<!-- ============ WALK STRIP + FOOTER ============ -->
+<div class="walk-strip" id="walkStrip"></div>
+<footer>
+  Proyecto escolar ficticio · <b>DiemSUS</b> no está afiliado a Innersloth ni a Among Us · hecho por estudiantes de 5° año, tecnicatura en Informática.
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Tu carrito</h3>
+    <button class="close-x" data-close="cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="checkout-form" id="checkoutForm">
+    <label>Nombre y apellido<input type="text" id="ckName" placeholder="Ej: Rojo Sospechoso"></label>
+    <label>Dirección de residencia<input type="text" id="ckAddress" placeholder="Calle, número, ciudad"></label>
+    <div class="field-row">
+      <div><label>Número de tarjeta<input type="text" id="ckCard" placeholder="0000 0000 0000 0000" maxlength="19"></label></div>
+    </div>
+    <div class="field-row">
+      <div><label>Código postal<input type="text" id="ckPostal" placeholder="8000"></label></div>
+      <div><label>Vencimiento<input type="text" id="ckExp" placeholder="MM/AA"></label></div>
+    </div>
+    <label class="age-check"><input type="checkbox" id="ckAge"> Confirmo que soy mayor de 18 años y que los datos ingresados son correctos.</label>
+    <button class="btn-primary" style="margin-top:8px" id="confirmOrderBtn">Confirmar pedido</button>
+    <button class="btn-ghost" id="backToCartBtn">← Volver al carrito</button>
+  </div>
+  <div class="order-ok" id="orderOk">
+    <div class="big-emoji">🛸</div>
+    <h3>¡Pedido confirmado!</h3>
+    <p style="color:var(--muted);font-size:13px;">Tu nave ya está en camino. Gracias por comprar en DiemSUS.</p>
+    <button class="btn-primary" id="orderOkClose">Seguir comprando</button>
+  </div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="total-row"><span>Total</span><b id="cartTotal">$0</b></div>
+    <button class="btn-primary" style="width:100%" id="goCheckoutBtn">Realizar pedido</button>
+  </div>
+</div>
+
+<!-- ============ WISHLIST DRAWER ============ -->
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head">
+    <h3>♥ Lista de deseados</h3>
+    <button class="close-x" data-close="wish">✕</button>
+  </div>
+  <div class="drawer-body" id="wishBody"></div>
+</div>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-wrap" id="loginModal">
+  <div class="modal-bg" data-close="login"></div>
+  <div class="modal">
+    <button class="close-x" data-close="login">✕</button>
+    <h3 id="modalTitle">Bienvenido de nuevo</h3>
+    <p class="sub" id="modalSub">Ingresá tus datos para acceder a tu cuenta.</p>
+
+    <div id="loginFields">
+      <label>Nombre<input type="text" placeholder="Tu nombre de usuario"></label>
+      <label>Contraseña<input type="password" placeholder="••••••••"></label>
+    </div>
+    <div id="registerFields" style="display:none">
+      <label>Nombre<input type="text" placeholder="Tu nombre de usuario"></label>
+      <label>Gmail<input type="email" placeholder="vos@gmail.com"></label>
+      <label>Contraseña<input type="password" placeholder="••••••••"></label>
+      <label>Verificar contraseña<input type="password" placeholder="••••••••"></label>
+    </div>
+
+    <button class="btn-primary" style="width:100%" id="modalSubmit">Ingresar</button>
+    <div class="switch">
+      <span id="switchText">¿No tenés cuenta?</span>
+      <button id="switchBtn">Registrate</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
